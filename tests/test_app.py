@@ -86,3 +86,35 @@ def test_founder_page_second_offer_and_extreme_inputs() -> None:
     at.run()
     assert not at.exception
     assert not at.error
+
+
+def _follow_on_page():
+    at = st_testing.AppTest.from_file(APP, default_timeout=300)
+    at.run()
+    at.switch_page("pages/follow_on_analysis.py")
+    at.run()
+    return at
+
+
+def test_follow_on_page_renders() -> None:
+    at = _follow_on_page()
+    assert not at.exception
+    assert not at.error
+    labels = [m.label for m in at.metric]
+    assert "Post-money today" in labels
+    assert "Our Fund ownership" in labels
+
+
+@pytest.mark.parametrize("strategy", ["pro_rata", "none"])
+def test_follow_on_strategies_render(strategy) -> None:
+    at = _follow_on_page()
+    next(r for r in at.radio if r.label == "Your follow-on strategy").set_value(strategy).run()
+    assert not at.exception
+    assert not at.error
+
+
+def test_follow_on_upload_prompt() -> None:
+    at = _follow_on_page()
+    next(r for r in at.sidebar.radio if r.label == "Start from").set_value("Upload a file").run()
+    assert not at.exception
+    assert at.info

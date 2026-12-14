@@ -37,6 +37,12 @@ What it shows:
 
 Every table and result can be downloaded as CSV. Uploaded data lives only in the browser session and is never stored.
 
+**Follow-on analysis page**: upload one company's cap table as it is (format: `examples/sample_cap_table.xlsx`; a SAFEs & Notes sheet is read too) and pick your fund on it. The page proposes the next rounds from that cap table (2.5x step-ups, 20% dilution, 18 months apart), which you edit on the page, including each round's terms (liquidation preference, participation, senior or pari passu, pool refresh pre- or post-money, anti-dilution); a Future Rounds sheet in the upload is used instead if present. Mechanics follow Dave Lishego's *The Founder's Guide to VC Finance*: the NVCA pro rata definition, the book's most common terms as defaults, and exit waterfalls that leave out unissued options. It forecasts each round with SAFE conversion, pool top-ups and antidilution, and compares planned checks, full pro rata and no follow-ons:
+- **Ownership by round**: stacked ownership by holder group, and your stake under each strategy
+- **Follow-on decisions**: pro rata offered, checks, step-ups, and reserves weighted by the odds of each round
+- **Exit waterfall**: proceeds by class at any exit value, the split across all exit values, and where it changes
+- **Your returns**: multiple vs exit value, exits needed for 1x/3x/5x, and the expected multiple on follow-on dollars
+
 **Input format** (see `examples/sample_portfolio.csv`, or download the template in the app):
 
 | Column | Required | Notes |

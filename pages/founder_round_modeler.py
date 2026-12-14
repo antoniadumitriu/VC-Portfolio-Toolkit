@@ -90,7 +90,7 @@ def signed_money(x: float) -> str:
 
 
 def chart(fig: go.Figure) -> None:
-    st.plotly_chart(fig, use_container_width=True, theme=None)
+    st.plotly_chart(fig, width="stretch", theme=None)
 
 
 def money_axis(axis_max: float) -> dict[str, object]:
@@ -250,6 +250,7 @@ def payoff_summary(grid: np.ndarray, a: np.ndarray, b: np.ndarray) -> str:
 with st.sidebar:
     st.page_link("streamlit_app.py", label="Portfolio analysis")
     st.page_link("pages/founder_round_modeler.py", label="Founder round modeler")
+    st.page_link("pages/follow_on_analysis.py", label="Follow-on analysis")
 
     st.header("Company today")
     founder_shares = st.number_input("Founder shares", 1_000, 10**10, 8_000_000, 100_000)
@@ -292,7 +293,7 @@ with st.expander("SAFEs and notes outstanding", expanded=False):
         key="convertibles",
         num_rows="dynamic",
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
         column_config={
             "Type": st.column_config.SelectboxColumn(options=list(KINDS), required=True),
             "Amount ($)": st.column_config.NumberColumn(min_value=0, format="localized"),
@@ -413,7 +414,7 @@ with tab_round:
     )
     percent = st.column_config.NumberColumn(format="%.1f%%")
     st.dataframe(
-        table, hide_index=True, use_container_width=True,
+        table, hide_index=True, width="stretch",
         column_config={c: percent for c in table.columns[1:]},
     )
 
@@ -434,7 +435,7 @@ with tab_round:
             ]
         )
         st.dataframe(
-            conversion_rows, hide_index=True, use_container_width=True,
+            conversion_rows, hide_index=True, width="stretch",
             column_config={"Ownership": percent},
         )
 
@@ -529,7 +530,7 @@ with tab_payout:
             ],
         }
     )
-    st.dataframe(rows, hide_index=True, use_container_width=True)
+    st.dataframe(rows, hide_index=True, width="stretch")
 
     with st.expander(f"Where the waterfall changes shape under {focus}"):
         st.dataframe(
@@ -539,7 +540,7 @@ with tab_payout:
                     for e in breakpoints(focus_exit_cap)
                 ]
             ),
-            hide_index=True, use_container_width=True,
+            hide_index=True, width="stretch",
         )
     st.caption(
         f"Includes {money(later_capital * M)} of later financing, {later_dilution}% later dilution "
@@ -633,7 +634,7 @@ with tab_levers:
                 for lever in levers
             ]
         ),
-        hide_index=True, use_container_width=True,
+        hide_index=True, width="stretch",
     )
 
 # ---------------------------------------------------------------------------
@@ -660,7 +661,7 @@ with tab_investor:
                 ),
             }
         )
-    st.dataframe(pd.DataFrame(investor_rows), hide_index=True, use_container_width=True)
+    st.dataframe(pd.DataFrame(investor_rows), hide_index=True, width="stretch")
     a, b = st.columns(2)
     a.metric("Investor stake after this round", f"{focus_result.investor_ownership:.1%}")
     later_stake = focus_exit_cap.ownership().get(INVESTOR, 0.0)
@@ -711,7 +712,7 @@ with tab_down:
         )
     rows.sort(key=lambda row: -row["Founders after"])
     st.dataframe(
-        pd.DataFrame(rows), hide_index=True, use_container_width=True,
+        pd.DataFrame(rows), hide_index=True, width="stretch",
         column_config={"Founders after": st.column_config.NumberColumn(format="%.1f%%")},
     )
     spread_points = (stakes["None"] - stakes["Full ratchet"]) * 100

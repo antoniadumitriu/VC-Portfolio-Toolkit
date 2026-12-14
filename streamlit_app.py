@@ -61,7 +61,7 @@ def money(x: float) -> str:
 
 def chart(fig: object) -> None:
     """Show a toolkit figure with its own dark theme."""
-    st.plotly_chart(fig, use_container_width=True, theme=None)
+    st.plotly_chart(fig, width="stretch", theme=None)
 
 
 def csv_bytes(df: pd.DataFrame) -> bytes:
@@ -193,6 +193,7 @@ def run_jcurve(clean: pd.DataFrame, committed: float, fee_rate: float) -> tuple[
 with st.sidebar:
     st.page_link("streamlit_app.py", label="Portfolio analysis")
     st.page_link("pages/founder_round_modeler.py", label="Founder round modeler")
+    st.page_link("pages/follow_on_analysis.py", label="Follow-on analysis")
 
     st.header("Portfolio")
     source = st.radio("Start from", ["Sample portfolio", "Upload a file", "Blank template"])
@@ -204,7 +205,7 @@ with st.sidebar:
         csv_bytes(template_table()),
         file_name="portfolio_template.csv",
         mime="text/csv",
-        use_container_width=True,
+        width="stretch",
     )
 
     st.header("Simulation")
@@ -273,7 +274,7 @@ edited = st.data_editor(
     initial,
     key=editor_key,
     num_rows="dynamic",
-    use_container_width=True,
+    width="stretch",
     column_config={
         "name": st.column_config.TextColumn("Company", required=True),
         "investment_amount": st.column_config.NumberColumn("Invested ($)", min_value=0, format="localized"),
@@ -335,7 +336,7 @@ with tab_returns:
                 "IRR": [f"{sim[f'irr_p{p}']:.1%}" for p in (10, 25, 50, 75, 90)],
             }
         )
-        st.dataframe(pct, hide_index=True, use_container_width=True)
+        st.dataframe(pct, hide_index=True, width="stretch")
     with right:
         st.metric("95% VaR (MOIC)", f"{sim['var_95']:.2f}x", help="The worst 5% of outcomes are at or below this.")
         st.metric("95% CVaR (MOIC)", f"{sim['cvar_95']:.2f}x", help="Average of the worst 5% of outcomes.")
@@ -381,7 +382,7 @@ with tab_scen:
             "Chance of 3x or more": comp["home_run_probability"].map("{:.0%}".format),
         }
     )
-    st.dataframe(view, hide_index=True, use_container_width=True)
+    st.dataframe(view, hide_index=True, width="stretch")
     st.download_button("Download comparison (CSV)", csv_bytes(comp), file_name="scenarios.csv", mime="text/csv")
 
 # ---------------------------------------------------------------------------
